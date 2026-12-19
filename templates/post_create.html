@@ -1,0 +1,47 @@
+{% extends 'layouts/base.html' %}
+
+{% block title %}Post Create{% endblock%}
+
+{% block main %}
+
+<h1>Post Create Page</h1>
+
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0 text-center">Post Create</h3>
+            <a href="{% url 'post_list'%}" class="btn btn-dark">Go Back</a>
+        </div>
+    </div>
+    <div class="card-body">
+        <form action="" class="row" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3 col-12">
+                <label class="form_label">Title</label>
+                <input type="text" name="title" class="form-control" placeholder="Enter post title">
+            </div>
+            <div class="mb-3 col-12">
+                <label class="form_label">Image</label>
+                <input type="file" name="image" class="form-control">
+            </div>
+            <div class="mb-3 col-12">
+                <label class="form_label">Category</label>
+                <select name="category" class="form-control">
+                    {% for category in categorys %}
+                    <option value="{{category.id}}">{{category.name}}</option>
+                    {% endfor%}
+                </select>
+            </div>
+            <div class="mb-3 col-12">
+                <label class="form_label">Content</label>
+                <textarea rows="10" name="content" class="form-control" placeholder="Enter post content"></textarea>
+            </div>
+            <div class="mb-3 col-12">
+                <button type="submit" class="btn btn-dark">Submit</button>
+                <a href="{% url 'post_list' %}" class="btn-outline-dark">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock%}
