@@ -25,6 +25,9 @@
                     <a class="nav-link" href="{% url 'logout' %}">Logout</a>
                 </li>
                 {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'change_password' %}">change_password</a>
+                </li>
             </ul>
             <form class="d-flex" action="{% url 'home' %}" method="GET">
                 <input class="form-control me-2" name="search" value="{{search}}" type="search" placeholder="Search" aria-label="Search" />

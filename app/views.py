@@ -178,6 +178,13 @@ def logout_view(request):
     messages.success(request, "Logout successfully!")
     return redirect("home")
 
+@login_required(login_url="login")
+def change_password(request):
+    if request.method == "GET":
+        return render(request,"change_password.html")
+    if request.method == "POST":
+        return redirect("home")
+
 def comment_create(request, post_pk):
     if request.method == "POST":
         post = PostModel.objects.get(id=post_pk)
