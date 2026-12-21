@@ -183,7 +183,27 @@ def change_password(request):
     if request.method == "GET":
         return render(request,"change_password.html")
     if request.method == "POST":
-        return redirect("home")
+        current_password = request.POST.get("current_password")
+        new_password = request.POST.get("new_password")
+        confirm_password = request.FILES.get("confirm_password")
+
+        user = User.objects.get(id=request.user.id)
+        if user.check_password(current_password):
+            if new_password != current_password:
+                if new_password != confirm_password:
+                    user.set_password(new_password)
+                    user.save()
+                    messages.success(request,"Password was changed successfully!")
+                    return redirect("home")
+                else:
+                    messages.warning(request,"Password does not match")
+                    return redirect("change_password")
+            else:
+                messages.warning(request,"New Password and current password should not be same")
+                return redirect("change_password")
+        else:
+            messages.error(request,"Current Password is incorrect")
+            return redirect("change_password")
 
 def comment_create(request, post_pk):
     if request.method == "POST":
