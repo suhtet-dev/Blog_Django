@@ -5,6 +5,8 @@ from django.contrib.auth.models import User
 from django.contrib import messages
 from django.contrib.auth import login,authenticate,logout
 from django.contrib.auth.decorators import login_required
+from django.conf import settings
+from django.core.mail import send_mail
 
 # Create your views here.
 def index(request):
@@ -139,6 +141,10 @@ def register(request):
         password = request.POST.get("password")
         confirm_password = request.POST.get("confirm_password")
 
+        if User.objects.filter(username=username).exists():
+            messages.error(request,"Username already exists")
+            return redirect('register')
+
         if password != confirm_password:
             messages.warning(request, "Password dose not match")
             return redirect('register')
@@ -147,9 +153,17 @@ def register(request):
             username = username,
             email = email,
             password = password,
-            confirm_password = confirm_password
             )
         user.save()
+        #users = User.object.all()
+        subject = "New user register"
+        message = f"""
+        Name is {user.username},
+        Email is{user.email}
+        """
+        email_from = settings.EMAIL_HOST_USER
+        recipient_list = [user.email] #recipient_list = [user.email for user in users]
+        send_mail(subject,message,email_from,recipient_list)
         messages.success(request, "Register successfully!")
         return redirect("login")
 

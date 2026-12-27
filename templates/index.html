@@ -12,6 +12,7 @@
     </div>
     <div class="card-body">
         <div class="row">
+            {% if posts %}
             <!-- card start -->
             {% for post in posts %}
             <div class="col-12 col-md-6 col-lg-4 mb-3">
@@ -36,6 +37,9 @@
             </div>
             {% endfor %}
             <!-- card end -->
+            {% else %}
+            <h3 class="text-center">No post</h3>
+            {% endif %}
         </div>
     </div>
 </div>
